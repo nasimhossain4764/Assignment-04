@@ -73,7 +73,27 @@ function isSame(arr1, arr2) {
 // --------Problem 05---------
 function resultReport(marks) {
   // You have to write your code here
+  if (!Array.isArray(marks)) {
+    return "Invalid";
+  }
+  let total = 0, pass = 0, fail = 0;
+  for (let i = 0; i < marks.length; i++) {
+    let mark = marks[i];
+    total = total + mark;
 
+    if (mark >= 40) {
+      pass = pass + 1;
+    }
+    else {
+      fail = fail + 1;
+    }
+  }
+  let finalScore = marks.length === 0 ? 0 : Math.round(total / marks.length);
+  return {
+    finalScore: finalScore,
+    pass: pass,
+    fail: fail
+  };
 }
 
 
